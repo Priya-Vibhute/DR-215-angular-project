@@ -1,0 +1,6 @@
+<div *ngFor=" let r of recipes">
+    <h5>{{r.name}}</h5>
+    <ul>
+        <li *ngFor="let i of r.ingredients">{{i}}</li>
+    </ul>
+</div>

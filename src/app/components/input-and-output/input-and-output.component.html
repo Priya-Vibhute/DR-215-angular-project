@@ -1,0 +1,38 @@
+<p>input-and-output works!</p>
+
+<h3 class="bg-warning m-3 p-3"> Message {{message}}</h3>
+
+<hr>
+
+<h3>Output</h3>
+
+        <app-output  (eventEmitter)="receiveData($event)"></app-output>
+
+<hr>
+<app-product 
+[title]="productName"
+[description]="pDescription"
+[price]="price"
+imageUrl="https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png" 
+></app-product>
+<app-product title="Mobile" 
+imageUrl="https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png" 
+></app-product>
+<app-product title="Tablet"
+imageUrl="https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png" ></app-product>
+
+
+<hr>
+
+<app-recipe 
+name="Classic Margherita Pizza" 
+image="https://cdn.dummyjson.com/recipe-images/1.webp"
+[rating]=4
+></app-recipe>
+
+<app-recipe 
+name="Classic Margherita Pizza" 
+image="https://cdn.dummyjson.com/recipe-images/1.webp"
+[rating]=89
+></app-recipe>
+

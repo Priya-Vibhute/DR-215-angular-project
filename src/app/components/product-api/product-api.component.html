@@ -1,0 +1,14 @@
+
+
+
+
+
+
+
+<div *ngFor="let p of products">
+
+    <h1>{{p.title}}</h1>
+    <p>{{p.description}}</p>
+    <img src={{p.image}} alt="">
+  <a  [routerLink]="`/product-detail/${p.id}`">View details</a>
+</div>

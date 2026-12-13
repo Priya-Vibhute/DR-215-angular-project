@@ -1,0 +1,20 @@
+<h3>Angular pipes are simple functions used in template expressions to transform raw data into a user-friendly format before displaying it on the screen.</h3>
+
+
+<p> Uppercase Pipe :   {{ msg| uppercase }}</p>
+<p> LowerCase Pipe :   {{msg | lowercase}}</p>
+<p> Title case pipe :  {{msg |titlecase}}</p>
+
+<p>{{user | json}}</p>
+
+<p>{{"01234" | slice : 3 : 5}}</p>
+<hr>
+<p>{{curDate | date :'short'}}</p>
+<p>{{curDate | date :'medium'}}</p>
+<p>{{curDate | date :'full'}}</p>
+<p> {{user.name | welcome}}</p>
+<p> {{"Anisha"| welcome}}</p>
+
+<p>{{"Anisha" | total : 78 :67 :90}}</p>
+
+

@@ -1,0 +1,37 @@
+<form action=""  #myform="ngForm" (ngSubmit)="onSubmit(myform)">
+
+    <label for="">Enter name</label>
+    <input type="text" name="name" #name="ngModel" ngModel  required minlength="2">
+    <div *ngIf="name.invalid && (name.touched || name.dirty)">
+
+        <p *ngIf="name.errors?.['required']">Name is required </p>
+         <p *ngIf="name.errors?.['minlength']">Minimum 2 characters are required </p>
+        
+
+    </div>
+
+
+    <br>
+
+    <label for="">Enter email</label>
+    <input name="email" type="email" #email="ngModel" ngModel required email>
+
+    <div *ngIf="email.invalid && (email.touched || email.dirty)">
+          <p *ngIf="email.errors?.['required']">email is required</p>
+           <p *ngIf="email.errors?.['email']">Invalid email</p>
+    </div>
+
+    <br>
+
+
+    <label for="">Enter password</label>
+    <input type="text"  name="password" #password="ngModel" ngModel required>
+     <div *ngIf="password.invalid && (password.touched || password.dirty)">
+          <p *ngIf="password.errors?.['required']">Password is required</p>
+    </div>
+    <br>
+
+
+    <button type="submit"  [disabled]="myform.invalid" >Login</button>
+
+</form>

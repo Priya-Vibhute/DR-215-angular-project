@@ -1,0 +1,154 @@
+<h4>Angular directives are classes that add custom behavior, modify appearance, or alter the DOM layout of elements and
+     components in an Angular application</h4>
+
+<ul>
+     <li>Component directive</li>
+     <li>Attribute directive (modify appearance)</li>
+     <hr>
+     <p>NgStyle , NgClass , NgModel </p>
+     <h6 [ngClass]="classes">Welcome Nisha</h6>
+
+     <button class="btn btn-primary m-3" (click)="addClasses('bg-warning')">background</button>
+     <button class="btn btn-primary m-3" (click)="addClasses('m-3')">Margin</button>
+     <button class="btn btn-primary m-3" (click)="addClasses('p-3')">Padding</button>
+
+     <button class="btn btn-primary m-3" (click)="addClasses('text-center')">text-center</button>
+     <button class="btn btn-primary m-3" (click)="removeClass()">Undo</button>
+     <button class="btn btn-primary m-3" (click)="clear()">Clear</button>
+
+     <hr>
+
+     <h6>Ngclass with object</h6>
+
+     <div class="card mb-3" style="max-width: 18rem;"
+      [ngClass]="{'bg-dark':theme, 'text-white':theme ,'bg-light':!theme ,'text-dark':!theme}">
+          <div class="card-header">Header</div>
+          <div class="card-body">
+               <h5 class="card-title">Dark card title</h5>
+               <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                    card's content.</p>
+          </div>
+     </div>
+
+     <button class="btn btn-primary m-3" (click)="changeTheme()">Change Theme</button>
+
+     <hr>
+
+     <h6>ngStyle</h6>
+     <p [ngStyle]="getStyle()">Lorem, ipsum dolor.</p>
+
+     <label for=""> Color :</label>
+     <input type="text" [(ngModel)]="color">
+
+     
+     <label for=""> Backgroundcolor :</label>
+     <input type="text" [(ngModel)]="bgColor">
+
+      <label for=""> padding :</label>
+     <input type="text" [(ngModel)]="padding">
+
+
+
+     <hr>
+     <li>Structural Directives</li>
+     <p>NgIf ,NgFor</p>
+
+     <hr>
+
+     <p *ngIf="visible">Lorem, ipsum dolor.</p>
+     <button class="btn btn-primary" (click)="changeVisible()"> SHOW/HIDE</button>
+
+     <hr>
+
+     <p *ngIf="visible ; else elseBlock">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur qui odio expedita!
+     </p>
+
+      <ng-template  #elseBlock >
+          <h6>Condition is false </h6>
+     </ng-template>
+
+     <hr>
+
+     <ng-container *ngIf="login ; then ifLogin else ifLogout">
+
+     </ng-container>
+
+     <ng-template #ifLogin>
+          <div class="table-responsive">
+               <table class="table table-striped table-bordered">
+                    <thead class="table-dark">
+                         <tr>
+                              <th scope="col">Name</th>
+                              <th scope="col">Email</th>
+                              <th scope="col">Role</th>
+                         </tr>
+                    </thead>
+                    <tbody>
+                         <tr>
+                              <td>Nisha</td>
+                              <td>nishaexample.com</td>
+                              <td>Administrator</td>
+                         </tr>
+                         <tr>
+                              <td>Rahul</td>
+                              <td>rahulexample.com</td>
+                              <td>Editor</td>
+                         </tr>
+                         <tr>
+                              <td>Priya</td>
+                              <td>priyaexample.com</td>
+                              <td>Viewer</td>
+                         </tr>
+                    </tbody>
+               </table>
+          </div>
+     </ng-template>
+     <ng-template #ifLogout>
+          <div class="alert alert-warning" role="alert">
+               <h5 class="alert-heading">You are logged out</h5>
+               <p class="mb-0">You won't be able to see the details while logged out.</p>
+          </div>
+     </ng-template>
+
+
+     <button (click)="changeLogin()" class="btn btn-primary">Login</button>
+     <hr>
+
+     <h6>ngSwitch</h6>
+     <hr>
+
+     <select [(ngModel)]="grade">
+          <option value="A">A</option>
+          <option value="B">B</option>
+          <option value="C">C</option>
+     </select>
+
+     <div [ngSwitch]="grade">
+          <p *ngSwitchCase="'A'">Excellent</p>
+          <p *ngSwitchCase="'B'">Good</p>
+          <p *ngSwitchCase="'C'">Need to Work</p>
+          <p *ngSwitchDefault>Grade Not assigned</p>
+     </div>
+
+     
+  
+     <hr>
+
+     <ul>
+          <li *ngFor="let i of students; first as f">{{i}} 
+               <span *ngIf="f" class="bg-warning p-1 mx-2">New</span>
+          </li>
+     </ul>
+
+
+     <hr>
+
+     <div class="row">
+           <div *ngFor="let p of products" class="col">
+               <p>{{p.title}}</p>
+               <img src={{p.image}} alt="" width="200px">
+           </div>
+     </div>
+</ul>
+

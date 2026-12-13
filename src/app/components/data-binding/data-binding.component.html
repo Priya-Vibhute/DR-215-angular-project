@@ -1,0 +1,32 @@
+<ul>
+    <li>One way data binding</li>
+       <ol>
+        <li>Interpolation</li>
+           <p>My name is {{name}}</p>
+           <p>Age is {{age}}</p>
+        <li>Property Binding</li>
+           <input type="text" [value]="name">
+           <img src="" [alt]="name">
+        <li>Style Binding</li>
+           <h1 [style.color]="color" >Hello</h1>
+           <!--  Alternative : ngStyle -->
+           <p class="bg-warning" [style.padding]="padding">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab assumenda libero, ea accusamus mollitia iure laborum asperiores soluta placeat facere quidem nesciunt praesentium sunt, ut ex voluptatem nam cupiditate quasi?</p>
+
+          <button class="btn btn-success m-3" 
+          (click)="changeColor('green')">Green</button>
+          <button class="btn btn-primary m-3" 
+          (click)="changeColor('blue')">Blue</button>
+          <button class=" btn btn-danger m-3" 
+          (click)="changeColor('red')">Red</button>
+
+
+        <li>Event Binding</li>
+           <button class="btn btn-primary" (click)="onBtnClick()">Click</button>  
+       </ol>
+    <li>Two way data binding</li>
+       <ol>
+        <li>ngModel (Forms Module)</li>
+        <input type="text" [(ngModel)]="name" >
+         <input type="text" [(ngModel)]="padding" >
+       </ol>
+</ul>

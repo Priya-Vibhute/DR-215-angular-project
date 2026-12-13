@@ -1,0 +1,41 @@
+
+<form class="container m-3 p-3 w-50 border border-primary" [formGroup]="formGroup"
+ (ngSubmit)="onSubmit()">
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Email address</label>
+    <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" formControlName="email">
+
+    <div *ngIf="formGroup.get('email')?.invalid && (formGroup.get('email')?.touched ||formGroup.get('email')?.dirty) ">
+            <div id="emailHelp" class="form-text" *ngIf="formGroup.get('email')?.hasError('email')">Invalid email.</div>
+
+            <div id="emailHelp" class="form-text" *ngIf="formGroup.get('email')?.hasError('required')">Email is required.</div>
+
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Password</label>
+    <input type="password" class="form-control" id="exampleInputPassword1" formControlName="password">
+
+      <div *ngIf="formGroup.get('password')?.invalid && (formGroup.get('password')?.touched ||formGroup.get('password')?.dirty) ">
+            <div id="emailHelp" class="form-text" *ngIf="formGroup.get('password')?.hasError('required')">Password is required.</div>
+
+            <div id="emailHelp" class="form-text" *ngIf="formGroup.get('password')?.hasError('pattern')">Password must contain at least 1 uppercase, 1 lowercase, 1 number and minimum 8 characters.</div>
+
+             <div id="emailHelp" class="form-text" *ngIf="formGroup.get('password')?.hasError('commonpassword')">Password is too common.</div>
+
+
+    </div>
+  </div>
+
+
+  <div class="mb-3">
+     <label for="exampleInputPassword1" class="form-label">Age</label>
+    <input type="number" class="form-control" formControlName="age">
+
+  </div>
+  <div class="mb-3 form-check">
+    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+    <label class="form-check-label" for="exampleCheck1">Check me out</label>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>

@@ -1,0 +1,30 @@
+<p>Parent component</p>
+
+<hr>
+
+<app-child [name]="username" *ngIf="isVisible">
+    <ul>
+        <li>Apple</li>
+        <li>Orange</li>
+        <li>Banana</li>
+    </ul>
+</app-child>
+
+
+
+<app-child [name]="username" *ngIf="isVisible">
+     <div>
+        <h4>welcome {{username}}</h4>
+        <p>Lorem ipsum dolor sit amet.</p>
+     </div>
+</app-child>
+
+
+<hr>
+
+<button class="btn btn-primary m-2" (click)="changeVisible()">SHOW/HIDE</button>
+
+
+<button class="btn btn-primary m-3" (click)="changeName('Manisha')">Manisha</button>
+<button class="btn btn-primary m-3" (click)="changeName('Tanisha')">Tanisha</button>
+<button class="btn btn-primary m-3" (click)="changeName('Kanisha')">Kanisha</button>
